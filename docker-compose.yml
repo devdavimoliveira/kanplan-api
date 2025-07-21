@@ -1,0 +1,15 @@
+services:
+  kanplan-pg:
+    container_name: kanplan-pg
+    image: bitnami/postgresql
+    ports:
+      - 5432:5432
+    environment:
+      - POSTGRESQL_USERNAME=docker
+      - POSTGRESQL_PASSWORD=docker
+      - POSTGRESQL_DATABASE=kanplan
+    volumes:
+      - kanplan-pg-data:/bitnami/postgresql
+
+volumes:
+  kanplan-pg-data:
