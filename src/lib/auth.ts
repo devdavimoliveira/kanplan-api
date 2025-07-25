@@ -4,6 +4,7 @@ import { db } from '@/db'
 import { schema } from '@/db/schema'
 
 export const auth = betterAuth({
+	basePath: '/auth',
 	database: drizzleAdapter(db, {
 		provider: 'pg',
 		usePlural: true,
@@ -12,4 +13,5 @@ export const auth = betterAuth({
 	emailAndPassword: {
 		enabled: true,
 	},
+	trustedOrigins: ['http://localhost:3000'],
 })
