@@ -1,6 +1,6 @@
 import fastifyCors from '@fastify/cors'
 import fastify from 'fastify'
-import { appRoutes } from './http/routes'
+import { usersRoutes } from './http/controllers/users/routes'
 
 export const app = fastify()
 
@@ -12,7 +12,7 @@ app.register(fastifyCors, {
 	maxAge: 86400,
 })
 
-app.register(appRoutes)
+app.register(usersRoutes)
 
 app.ready(() => {
 	console.log(app.printRoutes({ commonPrefix: false }))
