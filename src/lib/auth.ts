@@ -1,5 +1,6 @@
 import { betterAuth } from 'better-auth'
 import { drizzleAdapter } from 'better-auth/adapters/drizzle'
+import { organization } from 'better-auth/plugins'
 import { db } from '@/db'
 import { schema } from '@/db/schema'
 
@@ -14,4 +15,5 @@ export const auth = betterAuth({
 		enabled: true,
 	},
 	trustedOrigins: ['http://localhost:3000'],
+	plugins: [organization()],
 })
