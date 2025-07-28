@@ -15,5 +15,12 @@ export const auth = betterAuth({
 		enabled: true,
 	},
 	trustedOrigins: ['http://localhost:3000'],
-	plugins: [organization()],
+	plugins: [
+		organization({
+			teams: {
+				enabled: true,
+				allowRemovingAllTeams: false,
+			},
+		}),
+	],
 })

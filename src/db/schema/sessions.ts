@@ -13,4 +13,5 @@ export const sessions = pgTable('sessions', {
 		.notNull()
 		.references(() => users.id, { onDelete: 'cascade' }),
 	activeOrganizationId: text('active_organization_id'),
+	activeTeamId: text('active_team_id'),
 })
