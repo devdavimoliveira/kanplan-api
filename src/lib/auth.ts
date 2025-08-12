@@ -20,14 +20,7 @@ export const auth = betterAuth({
 		'http://localhost:5173',
 		'http://localhost:4173',
 	],
-	plugins: [
-		organization({
-			teams: {
-				enabled: true,
-				allowRemovingAllTeams: false,
-			},
-		}),
-	],
+	plugins: [organization()],
 	socialProviders: {
 		google: {
 			clientId: env.GOOGLE_CLIENT_ID,
