@@ -1,4 +1,5 @@
 import { pgTable, text, timestamp } from 'drizzle-orm/pg-core'
+import { createInsertSchema, createSelectSchema } from 'drizzle-zod'
 import { organizations } from './organizations'
 
 export const boards = pgTable('boards', {
@@ -9,3 +10,8 @@ export const boards = pgTable('boards', {
 		.references(() => organizations.id, { onDelete: 'cascade' }),
 	createdAt: timestamp('created_at').$defaultFn(() => new Date()),
 })
+
+export const boardsInsertSchema = createInsertSchema(boards, {
+	id: schema => schema.optional(),
+})
+export const boardsSelectSchema = createSelectSchema(boards)
