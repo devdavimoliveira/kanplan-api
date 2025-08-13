@@ -29,6 +29,13 @@
       "when": 1754961845391,
       "tag": "0003_remove_team_schemas",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1755108006601,
+      "tag": "0004_create_kanban_schemas",
+      "breakpoints": true
     }
   ]
 }

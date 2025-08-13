@@ -1,8 +1,11 @@
 import { accounts } from './accounts'
+import { boards } from './boards'
+import { columns } from './columns'
 import { invitations } from './invitations'
 import { members } from './members'
 import { organizations } from './organizations'
 import { sessions } from './sessions'
+import { tasks } from './tasks'
 import { users } from './users'
 import { verifications } from './verifications'
 
@@ -14,4 +17,7 @@ export const schema = {
 	organizations,
 	members,
 	invitations,
+	boards,
+	columns,
+	tasks,
 }
