@@ -1,6 +1,7 @@
 import fastifyCors from '@fastify/cors'
 import fastify from 'fastify'
-import { usersRoutes } from './http/controllers/users/routes'
+import { env } from '@/infra/env'
+import { appRoutes } from './routes'
 
 export const app = fastify()
 
@@ -16,8 +17,17 @@ app.register(fastifyCors, {
 	maxAge: 86400,
 })
 
-app.register(usersRoutes)
+app.register(appRoutes)
 
 app.ready(() => {
 	console.log(app.printRoutes({ commonPrefix: false }))
 })
+
+app
+	.listen({
+		host: '0.0.0.0',
+		port: env.PORT,
+	})
+	.then(() => {
+		console.log('HTTP Server Running!')
+	})
