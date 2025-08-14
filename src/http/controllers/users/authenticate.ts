@@ -1,6 +1,6 @@
 import type { FastifyReply, FastifyRequest } from 'fastify'
 import { auth } from '@/infra/auth/auth'
-import { normalizeRequest } from '@/utils/normalize-request'
+import { normalizeRequest } from '@/shared/utils/normalize-request'
 
 export async function authenticate(
 	request: FastifyRequest,
