@@ -1,5 +1,6 @@
 import type { FastifyReply, FastifyRequest } from 'fastify'
 import z from 'zod'
+import { handleEither } from '@/shared/errors/either'
 import { makeGetBoardsByOrganizationIdUseCase } from '../factories/make-get-boards-by-organization-id-use-case'
 
 export async function getBoardsByOrganizationIdController(
@@ -14,15 +15,14 @@ export async function getBoardsByOrganizationIdController(
 		request.params
 	)
 
-	try {
-		const getBoardsByOrganizationIdUseCase =
-			makeGetBoardsByOrganizationIdUseCase()
+	const getBoardsByOrganizationIdUseCase =
+		makeGetBoardsByOrganizationIdUseCase()
 
-		const boards =
-			await getBoardsByOrganizationIdUseCase.execute(organizationId)
+	const result = await getBoardsByOrganizationIdUseCase.execute(organizationId)
 
-		reply.code(200).send(boards)
-	} catch {
-		throw new Error('Erro ao buscar quadros')
-	}
+	handleEither(
+		result,
+		error => reply.status(error.statusCode).send(error),
+		value => reply.status(200).send(value)
+	)
 }
