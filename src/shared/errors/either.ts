@@ -35,3 +35,15 @@ export const left = <L, R>(l: L): Either<L, R> => {
 export const right = <L, R>(r: R): Either<L, R> => {
 	return new Right(r)
 }
+
+export const handleEither = <L, R>(
+	either: Either<L, R>,
+	onLeft: (value: L) => void,
+	onRight: (value: R) => void
+) => {
+	if (either.isLeft()) {
+		onLeft(either.value)
+	} else {
+		onRight(either.value)
+	}
+}
