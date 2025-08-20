@@ -5,5 +5,7 @@ import type { Board } from '../entities/board.entity'
 
 export interface BoardsRepository {
 	create(data: CreateBoardDTO): Promise<Either<HttpException, Board>>
-	getBoardsByOrganizationId(organizationId: string): Promise<Board[]>
+	getBoardsByOrganizationId(
+		organizationId: string
+	): Promise<Either<HttpException, Board[]>>
 }

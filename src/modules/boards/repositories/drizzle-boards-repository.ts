@@ -29,13 +29,25 @@ export class DrizzleBoardsRepository implements BoardsRepository {
 		}
 	}
 
-	async getBoardsByOrganizationId(organizationId: string) {
-		const result = await db
-			.select()
-			.from(boards)
-			.where(eq(boards.organizationId, organizationId))
-			.orderBy(desc(boards.createdAt))
+	async getBoardsByOrganizationId(
+		organizationId: string
+	): Promise<Either<HttpException, Board[]>> {
+		try {
+			const result = await db
+				.select()
+				.from(boards)
+				.where(eq(boards.organizationId, organizationId))
+				.orderBy(desc(boards.createdAt))
 
-		return result
+			return right(result)
+		} catch (error) {
+			if (error instanceof DrizzleQueryError) {
+				if (error.cause instanceof DatabaseError) {
+					return left(new InternalDatabaseErrorException(error.cause.message))
+				}
+			}
+
+			return left(new InternalDatabaseErrorException())
+		}
 	}
 }

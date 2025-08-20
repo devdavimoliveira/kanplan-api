@@ -24,6 +24,10 @@ export class GetBoardsByOrganizationIdUseCase {
 		const boards =
 			await this.boardsRepository.getBoardsByOrganizationId(organizationId)
 
-		return right(boards)
+		if (boards.isLeft()) {
+			return left(boards.value)
+		}
+
+		return right(boards.value)
 	}
 }
