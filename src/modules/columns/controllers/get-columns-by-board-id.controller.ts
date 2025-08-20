@@ -9,7 +9,7 @@ export async function getColumnsByBoardIdController(
 	reply: FastifyReply
 ) {
 	const routeParamsSchema = z.object({
-		boardId: z.string(),
+		boardId: z.string().nonempty('Parâmetro `boardId` é obrigatório'),
 	})
 
 	const validation = validateWithSchema(routeParamsSchema, request.params)
