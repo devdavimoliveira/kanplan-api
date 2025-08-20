@@ -1,5 +1,5 @@
 import { DrizzleBoardsRepository } from '../repositories/drizzle-boards-repository'
-import { CreateBoardUseCase } from '../use-cases/create-board.use-case'
+import { CreateBoardUseCase } from '../use-cases/create-board'
 
 export function makeCreateBoardUseCase() {
 	const boardsRepository = new DrizzleBoardsRepository()

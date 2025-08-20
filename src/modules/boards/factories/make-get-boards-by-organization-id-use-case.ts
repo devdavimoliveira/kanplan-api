@@ -1,5 +1,5 @@
 import { DrizzleBoardsRepository } from '../repositories/drizzle-boards-repository'
-import { GetBoardsByOrganizationIdUseCase } from '../use-cases/get-boards-by-organization-id.use-case'
+import { GetBoardsByOrganizationIdUseCase } from '../use-cases/get-boards-by-organization-id'
 
 export function makeGetBoardsByOrganizationIdUseCase() {
 	const boardsRepository = new DrizzleBoardsRepository()

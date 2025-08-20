@@ -1,5 +1,5 @@
 import { DrizzleColumnsRepository } from '../repositories/drizzle-columns-repository'
-import { CreateColumnUseCase } from '../use-cases/create-column-use-case'
+import { CreateColumnUseCase } from '../use-cases/create-column'
 
 export function makeCreateColumnUseCase() {
 	const columnsRepository = new DrizzleColumnsRepository()
