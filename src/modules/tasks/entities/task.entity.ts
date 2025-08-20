@@ -1,0 +1,7 @@
+export interface Task {
+	id: string
+	description: string
+	position: number
+	columnId: string
+	createdAt: Date | null
+}

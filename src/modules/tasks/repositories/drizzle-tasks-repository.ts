@@ -1,0 +1,36 @@
+import { DrizzleQueryError } from 'drizzle-orm'
+import { DatabaseError } from 'pg'
+import { db } from '@/infra/db'
+import { tasks } from '@/infra/db/schema/tasks'
+import { ConflictException } from '@/shared/errors/conflict-exception'
+import { type Either, left, right } from '@/shared/errors/either'
+import type { HttpException } from '@/shared/errors/http-exception'
+import { InternalDatabaseErrorException } from '@/shared/errors/internal-database-error-exception'
+import type { CreateTaskDTO } from '../dto/create-task.dto'
+import type { Task } from '../entities/task.entity'
+import type { TasksRepository } from './tasks-repository'
+
+export class DrizzleTasksRepository implements TasksRepository {
+	async create(data: CreateTaskDTO): Promise<Either<HttpException, Task>> {
+		const { id, description, position, columnId } = data
+
+		try {
+			const [result] = await db
+				.insert(tasks)
+				.values({ id, description, position, columnId })
+				.returning()
+
+			return right(result)
+		} catch (error) {
+			if (error instanceof DrizzleQueryError) {
+				if (error.cause instanceof DatabaseError) {
+					if (error.cause.code === '23505') {
+						return left(new ConflictException(error.cause.message))
+					}
+				}
+			}
+
+			return left(new InternalDatabaseErrorException())
+		}
+	}
+}
