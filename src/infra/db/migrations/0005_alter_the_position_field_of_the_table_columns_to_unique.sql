@@ -1,0 +1,1 @@
+ALTER TABLE "columns" ADD CONSTRAINT "columns_position_unique" UNIQUE("position");

@@ -36,6 +36,13 @@
       "when": 1755108006601,
       "tag": "0004_create_kanban_schemas",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1755712437624,
+      "tag": "0005_alter_the_position_field_of_the_table_columns_to_unique",
+      "breakpoints": true
     }
   ]
 }

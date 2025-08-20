@@ -5,7 +5,7 @@ import { boards } from './boards'
 export const columns = pgTable('columns', {
 	id: text('id').primaryKey(),
 	title: text('title').notNull(),
-	position: integer().notNull(),
+	position: integer().notNull().unique(),
 	boardId: text('board_id')
 		.notNull()
 		.references(() => boards.id, { onDelete: 'cascade' }),
