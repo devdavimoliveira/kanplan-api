@@ -1,7 +1,9 @@
+import type { Either } from '@/shared/errors/either'
+import type { HttpException } from '@/shared/errors/http-exception'
 import type { CreateBoardDTO } from '../dto/create-board.dto'
 import type { Board } from '../entities/board.entity'
 
 export interface BoardsRepository {
-	create(data: CreateBoardDTO): Promise<Board>
+	create(data: CreateBoardDTO): Promise<Either<HttpException, Board>>
 	getBoardsByOrganizationId(organizationId: string): Promise<Board[]>
 }
