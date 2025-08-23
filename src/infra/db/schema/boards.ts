@@ -5,6 +5,7 @@ import { organizations } from './organizations'
 export const boards = pgTable('boards', {
 	id: text('id').primaryKey(),
 	name: text('name').notNull(),
+	highlightColor: text('highlight_color').notNull(),
 	organizationId: text('organization_id')
 		.notNull()
 		.references(() => organizations.id, { onDelete: 'cascade' }),
