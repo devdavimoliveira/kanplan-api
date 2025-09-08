@@ -1,4 +1,4 @@
-export interface Task {
+export type Task = {
 	id: string
 	description: string
 	position: number

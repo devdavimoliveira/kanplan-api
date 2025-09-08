@@ -1,4 +1,4 @@
-export interface Board {
+export type Board = {
 	id: string
 	name: string
 	highlightColor: string

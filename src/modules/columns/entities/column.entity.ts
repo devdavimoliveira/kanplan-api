@@ -1,4 +1,4 @@
-export interface Column {
+export type Column = {
 	id: string
 	title: string
 	position: number
