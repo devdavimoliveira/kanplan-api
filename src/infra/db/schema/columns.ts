@@ -1,11 +1,11 @@
-import { integer, pgTable, text, timestamp } from 'drizzle-orm/pg-core'
+import { numeric, pgTable, text, timestamp } from 'drizzle-orm/pg-core'
 import { createInsertSchema, createSelectSchema } from 'drizzle-zod'
 import { boards } from './boards'
 
 export const columns = pgTable('columns', {
 	id: text('id').primaryKey(),
 	title: text('title').notNull(),
-	position: integer().notNull().unique(),
+	position: numeric().notNull().unique(),
 	boardId: text('board_id')
 		.notNull()
 		.references(() => boards.id, { onDelete: 'cascade' }),

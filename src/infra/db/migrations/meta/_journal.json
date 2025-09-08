@@ -50,6 +50,13 @@
       "when": 1755916704340,
       "tag": "0006_add_highlight_color_field_to_boards_table",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1757369331615,
+      "tag": "0007_alter_the_type_of_the_position_column_from_integer_to_numeric_in_the_tasks_table_and_columns_table",
+      "breakpoints": true
     }
   ]
 }
