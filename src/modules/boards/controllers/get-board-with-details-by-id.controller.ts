@@ -1,9 +1,8 @@
-import { sql } from 'drizzle-orm'
 import type { FastifyReply, FastifyRequest } from 'fastify'
 import z from 'zod'
-import { db } from '@/infra/db'
+import { handleEither } from '@/shared/errors/either'
 import { validateWithSchema } from '@/shared/utils/validate-with-schema'
-import type { GetBoardWithDetailsByIdDTO } from '../dto/get-board-with-details-by-id.dto'
+import { makeGetBoardWithDetailsByIdUseCase } from '../factories/make-get-board-with-details-by-id-use-case'
 
 export async function getBoardWithDetailsByIdController(
 	request: FastifyRequest,
@@ -23,45 +22,11 @@ export async function getBoardWithDetailsByIdController(
 
 	const { boardId } = validation.value
 
-	const result = await db.execute<GetBoardWithDetailsByIdDTO>(sql`
-      SELECT 
-      b.id,
-      b.name,
-      b.highlight_color as "highlightColor",
-      COALESCE(
-        json_agg(
-            json_build_object(
-                'id', c.id,
-                'title', c.title,
-                'position', c.position,
-                'tasks', COALESCE(t.tasks, '[]'::json)
-            )
-        ) FILTER (WHERE c.id IS NOT NULL),
-        '[]'::json
-      ) AS columns
-      FROM boards b
-      LEFT JOIN columns c
-        ON b.id = c.board_id
-      LEFT JOIN LATERAL (
-        SELECT json_agg(
-                json_build_object(
-                    'id', t.id,
-                    'description', t.description,
-                    'position', t.position
-                )
-            ) AS tasks
-        FROM tasks t
-        WHERE t.column_id = c.id
-      ) t ON true
-      WHERE b.id = ${boardId}
-      GROUP BY b.id, b.name;
-    `)
+	const result = await makeGetBoardWithDetailsByIdUseCase().execute(boardId)
 
-	const [board] = result.rows
-
-	if (!result.rows.length) {
-		return reply.status(404).send()
-	}
-
-	return reply.status(200).send(board)
+	handleEither(
+		result,
+		error => reply.status(error.statusCode).send(error),
+		value => reply.status(200).send(value)
+	)
 }
