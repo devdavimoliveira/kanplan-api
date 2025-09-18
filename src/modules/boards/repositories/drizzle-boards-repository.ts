@@ -81,7 +81,7 @@ export class DrizzleBoardsRepository implements BoardsRepository {
 													'id', t.id,
 													'description', t.description,
 													'position', t.position
-											)
+											) ORDER BY t.position ASC
 									) AS tasks
 							FROM tasks t
 							WHERE t.column_id = c.id
