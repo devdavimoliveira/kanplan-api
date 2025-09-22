@@ -1,7 +1,7 @@
 export type Task = {
 	id: string
 	description: string
-	position: number
+	position: string | number
 	columnId: string
 	createdAt: Date | null
 }
