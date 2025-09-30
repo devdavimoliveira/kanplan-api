@@ -10,6 +10,7 @@ const envSchema = z.object({
 	GOOGLE_CLIENT_SECRET: z.string(),
 	GITHUB_CLIENT_ID: z.string(),
 	GITHUB_CLIENT_SECRET: z.string(),
+	RESEND_API_KEY: z.string(),
 })
 
 const _env = envSchema.safeParse(process.env)
