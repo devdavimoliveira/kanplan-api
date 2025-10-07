@@ -6,6 +6,7 @@ const envSchema = z.object({
 	NODE_ENV: z.enum(['dev', 'test', 'production']).default('dev'),
 	PORT: z.coerce.number().default(3333),
 	DATABASE_URL: z.url(),
+	APP_URL: z.url(),
 	GOOGLE_CLIENT_ID: z.string(),
 	GOOGLE_CLIENT_SECRET: z.string(),
 	GITHUB_CLIENT_ID: z.string(),
