@@ -26,7 +26,7 @@ export const auth = betterAuth({
 	plugins: [
 		organization({
 			async sendInvitationEmail(data) {
-				const inviteLink = `${env.APP_URL}/invite/${data.id}`
+				const inviteLink = `${env.APP_URL}/invite/${data.id}?slug=${data.organization.slug}`
 
 				const html = await render(
 					InvitationEmail({
