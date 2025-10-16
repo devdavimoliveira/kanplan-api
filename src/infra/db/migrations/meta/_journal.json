@@ -64,6 +64,13 @@
       "when": 1758577185883,
       "tag": "0008_create_move_task_function",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1760634594409,
+      "tag": "0009_create_members_to_boards_table",
+      "breakpoints": true
     }
   ]
 }
