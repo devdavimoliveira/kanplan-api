@@ -13,6 +13,7 @@ export async function createBoardController(
 		name: z.string().nonempty('Nome do quadro é obrigatório'),
 		highlightColor: z.string().nonempty('Cor de destaque é obrigatório'),
 		organizationId: z.string().nonempty('Id da organização é obrigatório'),
+		memberId: z.string().nonempty('Id do membro é obrigatório'),
 	})
 
 	const validation = validateWithSchema(createBoardBodySchema, request.body)
@@ -23,7 +24,7 @@ export async function createBoardController(
 			.send(validation.value.getErrors())
 	}
 
-	const { name, highlightColor, organizationId } = validation.value
+	const { name, highlightColor, organizationId, memberId } = validation.value
 
 	const createBoardUseCase = makeCreateBoardUseCase()
 
@@ -34,6 +35,7 @@ export async function createBoardController(
 		name,
 		highlightColor,
 		organizationId,
+		memberId,
 	})
 
 	handleEither(

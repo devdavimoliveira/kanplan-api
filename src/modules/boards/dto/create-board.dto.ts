@@ -3,5 +3,6 @@ export interface CreateBoardDTO {
 	name: string
 	highlightColor: string
 	organizationId: string
+	memberId: string
 	createdAt?: Date | null
 }

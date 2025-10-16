@@ -2,6 +2,7 @@ import { DrizzleQueryError, desc, eq, sql } from 'drizzle-orm'
 import { DatabaseError } from 'pg'
 import { db } from '@/infra/db'
 import { boards } from '@/infra/db/schema/boards'
+import { membersToBoards } from '@/infra/db/schema/members-to-boards'
 import { ConflictException } from '@/shared/errors/conflict-exception'
 import { type Either, left, right } from '@/shared/errors/either'
 import type { HttpException } from '@/shared/errors/http-exception'
@@ -13,10 +14,25 @@ import type { BoardsRepository } from './boards-repository'
 
 export class DrizzleBoardsRepository implements BoardsRepository {
 	async create(data: CreateBoardDTO): Promise<Either<HttpException, Board>> {
-		try {
-			const result = await db.insert(boards).values(data).returning()
+		const { id, name, highlightColor, organizationId, memberId } = data
 
-			return right(result[0])
+		try {
+			const result = await db.transaction(async tx => {
+				const board = (
+					await tx
+						.insert(boards)
+						.values({ id, name, highlightColor, organizationId })
+						.returning()
+				)[0]
+
+				await tx
+					.insert(membersToBoards)
+					.values({ boardId: board.id, memberId, role: 'OWNER' })
+
+				return board
+			})
+
+			return right(result)
 		} catch (error) {
 			if (error instanceof DrizzleQueryError) {
 				if (error.cause instanceof DatabaseError) {
