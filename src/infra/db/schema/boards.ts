@@ -1,5 +1,7 @@
+import { relations } from 'drizzle-orm'
 import { pgTable, text, timestamp } from 'drizzle-orm/pg-core'
 import { createInsertSchema, createSelectSchema } from 'drizzle-zod'
+import { membersToBoards } from './members-to-boards'
 import { organizations } from './organizations'
 
 export const boards = pgTable('boards', {
@@ -11,6 +13,10 @@ export const boards = pgTable('boards', {
 		.references(() => organizations.id, { onDelete: 'cascade' }),
 	createdAt: timestamp('created_at').$defaultFn(() => new Date()),
 })
+
+export const boardsRelations = relations(boards, ({ many }) => ({
+	membersToBoards: many(membersToBoards),
+}))
 
 export const boardsInsertSchema = createInsertSchema(boards, {
 	id: schema => schema.optional(),
