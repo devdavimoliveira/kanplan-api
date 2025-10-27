@@ -20,7 +20,7 @@ export class DrizzleColumnsRepository implements ColumnsRepository {
 				.values({
 					id,
 					title,
-					position,
+					position: position.toString(),
 					boardId,
 				})
 				.returning()

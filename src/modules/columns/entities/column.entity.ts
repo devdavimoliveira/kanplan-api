@@ -1,7 +1,7 @@
 export type Column = {
 	id: string
 	title: string
-	position: number
+	position: string | number
 	boardId: string
 	createdAt: Date | null
 }
