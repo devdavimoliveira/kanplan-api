@@ -1,4 +1,4 @@
-import { DrizzleQueryError, sql } from 'drizzle-orm'
+import { DrizzleQueryError, eq, sql } from 'drizzle-orm'
 import { DatabaseError } from 'pg'
 import { db } from '@/infra/db'
 import { tasks } from '@/infra/db/schema/tasks'
@@ -8,6 +8,7 @@ import type { HttpException } from '@/shared/errors/http-exception'
 import { InternalDatabaseErrorException } from '@/shared/errors/internal-database-error-exception'
 import type { CreateTaskDTO } from '../dto/create-task.dto'
 import type { MoveTaskDTO } from '../dto/move-task.dto'
+import type { RemoveTaskDTO } from '../dto/remove-task.dto'
 import type { Task } from '../entities/task.entity'
 import type { TasksRepository } from './tasks-repository'
 
@@ -43,6 +44,24 @@ export class DrizzleTasksRepository implements TasksRepository {
 
 			return right(null)
 		} catch {
+			return left(new InternalDatabaseErrorException())
+		}
+	}
+
+	async removeTask(data: RemoveTaskDTO): Promise<Either<HttpException, null>> {
+		const { taskId } = data
+
+		try {
+			await db.delete(tasks).where(eq(tasks.id, taskId))
+
+			return right(null)
+		} catch (error) {
+			if (error instanceof DrizzleQueryError) {
+				if (error.cause instanceof DatabaseError) {
+					return left(new InternalDatabaseErrorException(error.cause.message))
+				}
+			}
+
 			return left(new InternalDatabaseErrorException())
 		}
 	}
