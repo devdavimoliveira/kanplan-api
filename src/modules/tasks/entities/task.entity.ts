@@ -2,6 +2,7 @@ export type Task = {
 	id: string
 	description: string
 	position: string | number
+	markingColor: string | null
 	columnId: string
 	createdAt: Date | null
 }

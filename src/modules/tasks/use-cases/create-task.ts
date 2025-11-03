@@ -8,12 +8,13 @@ export class CreateTaskUseCase {
 	constructor(private tasksRepository: TasksRepository) {}
 
 	async execute(data: CreateTaskDTO): Promise<Either<HttpException, Task>> {
-		const { id, description, position, columnId } = data
+		const { id, description, position, markingColor, columnId } = data
 
 		const result = await this.tasksRepository.create({
 			id,
 			description,
 			position,
+			markingColor,
 			columnId,
 		})
 
