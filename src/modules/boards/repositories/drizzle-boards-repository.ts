@@ -96,7 +96,8 @@ export class DrizzleBoardsRepository implements BoardsRepository {
 											json_build_object(
 													'id', t.id,
 													'description', t.description,
-													'position', t.position
+													'position', t.position,
+													'markingColor', t.marking_color
 											) ORDER BY t.position ASC
 									) AS tasks
 							FROM tasks t
