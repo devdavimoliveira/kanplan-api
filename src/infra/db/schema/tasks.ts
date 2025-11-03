@@ -6,6 +6,7 @@ export const tasks = pgTable('tasks', {
 	id: text('id').primaryKey(),
 	description: text('description').notNull(),
 	position: numeric().notNull(),
+	markingColor: text('marking_color'),
 	columnId: text('column_id')
 		.notNull()
 		.references(() => columns.id, { onDelete: 'cascade' }),
