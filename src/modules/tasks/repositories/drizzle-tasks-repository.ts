@@ -9,6 +9,7 @@ import { InternalDatabaseErrorException } from '@/shared/errors/internal-databas
 import type { CreateTaskDTO } from '../dto/create-task.dto'
 import type { MoveTaskDTO } from '../dto/move-task.dto'
 import type { RemoveTaskDTO } from '../dto/remove-task.dto'
+import type { UpdateTaskDTO } from '../dto/update-task.dto'
 import type { Task } from '../entities/task.entity'
 import type { TasksRepository } from './tasks-repository'
 
@@ -55,6 +56,40 @@ export class DrizzleTasksRepository implements TasksRepository {
 			await db.delete(tasks).where(eq(tasks.id, taskId))
 
 			return right(null)
+		} catch (error) {
+			if (error instanceof DrizzleQueryError) {
+				if (error.cause instanceof DatabaseError) {
+					return left(new InternalDatabaseErrorException(error.cause.message))
+				}
+			}
+
+			return left(new InternalDatabaseErrorException())
+		}
+	}
+
+	async updateTask(
+		taskId: string,
+		data: UpdateTaskDTO
+	): Promise<Either<HttpException, Task | null>> {
+		const { description, position, markingColor, columnId } = data
+
+		try {
+			const [result] = await db
+				.update(tasks)
+				.set({
+					description,
+					position: position?.toString(),
+					markingColor,
+					columnId,
+				})
+				.where(eq(tasks.id, taskId))
+				.returning()
+
+			if (!result) {
+				return right(null)
+			}
+
+			return right(result)
 		} catch (error) {
 			if (error instanceof DrizzleQueryError) {
 				if (error.cause instanceof DatabaseError) {
