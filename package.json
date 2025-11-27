@@ -7,6 +7,8 @@
     "dev": "tsx watch src/app/server.ts",
     "start": "node build/app/server.js",
     "build": "tsup src --out-dir build",
+    "lint": "biome check",
+    "lint:fix": "biome check --write",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "drizzle-kit migrate",
     "db:studio": "drizzle-kit studio"
