@@ -33,7 +33,7 @@ export const auth = betterAuth({
 				member,
 			},
 			async sendInvitationEmail(data) {
-				const inviteLink = `${env.APP_URL}/invite/${data.id}?slug=${data.organization.slug}`
+				const inviteLink = `${env.APP_URL}/invite/${data.id}?orgSlug=${data.organization.slug}`
 
 				const html = await render(
 					InvitationEmail({
