@@ -3,9 +3,9 @@
     "target": "es2022",
     "module": "esnext",
     "moduleResolution": "bundler",
-    "baseUrl": "./",
+    "rootDir": ".",
     "paths": {
-      "@/*": ["src/*"]
+      "@/*": ["./src/*"]
     },
     "allowSyntheticDefaultImports": true,
     "esModuleInterop": true,
@@ -13,7 +13,6 @@
     "strict": true,
     "skipLibCheck": true,
     "jsx": "react-jsx",
-    "ignoreDeprecations": "6.0"
   },
   "include": ["src"]
 }
