@@ -6,6 +6,8 @@ import {
 	memberAc,
 	ownerAc,
 } from 'better-auth/plugins/organization/access'
+import type { DeepMutableOptional } from '@/shared/types/deep-mutable-optional'
+import { auth } from './auth'
 
 const statement = {
 	...defaultStatements,
@@ -34,3 +36,20 @@ const owner = ac.newRole({
 })
 
 export { ac, member, admin, owner }
+
+export type Permissions = DeepMutableOptional<typeof ac.statements>
+
+export async function checkPermissions({
+	headers,
+	permissions,
+}: {
+	headers: Headers
+	permissions: Permissions
+}) {
+	return await auth.api.hasPermission({
+		headers,
+		body: {
+			permissions,
+		},
+	})
+}
