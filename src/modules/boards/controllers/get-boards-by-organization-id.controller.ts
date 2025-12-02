@@ -1,19 +1,16 @@
 import type { FastifyReply, FastifyRequest } from 'fastify'
-import z from 'zod'
+import type z from 'zod'
+import type { getBoardsByOrganizationIdSchema } from '@/app/routes/boards/schemas'
 import { handleEither } from '@/shared/errors/either'
 import { makeGetBoardsByOrganizationIdUseCase } from '../factories/make-get-boards-by-organization-id-use-case'
 
 export async function getBoardsByOrganizationIdController(
-	request: FastifyRequest,
+	request: FastifyRequest<{
+		Params: z.infer<typeof getBoardsByOrganizationIdSchema.params>
+	}>,
 	reply: FastifyReply
 ) {
-	const getBoardsByOrganizationIdBodySchema = z.object({
-		organizationId: z.string(),
-	})
-
-	const { organizationId } = getBoardsByOrganizationIdBodySchema.parse(
-		request.params
-	)
+	const { organizationId } = request.params
 
 	const getBoardsByOrganizationIdUseCase =
 		makeGetBoardsByOrganizationIdUseCase()
@@ -22,7 +19,9 @@ export async function getBoardsByOrganizationIdController(
 
 	handleEither(
 		result,
-		error => reply.status(error.statusCode).send(error),
+		error => {
+			throw error
+		},
 		value => reply.status(200).send(value)
 	)
 }
