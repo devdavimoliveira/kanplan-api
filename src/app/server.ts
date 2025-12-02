@@ -1,9 +1,19 @@
 import fastifyCors from '@fastify/cors'
 import fastify from 'fastify'
+import {
+	serializerCompiler,
+	validatorCompiler,
+} from 'fastify-type-provider-zod'
 import { env } from '@/infra/env'
+import { errorHandler } from '@/shared/errors/error-handler'
 import { appRoutes } from './routes'
 
 export const app = fastify()
+
+app.setValidatorCompiler(validatorCompiler)
+app.setSerializerCompiler(serializerCompiler)
+
+app.setErrorHandler(errorHandler)
 
 app.register(fastifyCors, {
 	origin: [
