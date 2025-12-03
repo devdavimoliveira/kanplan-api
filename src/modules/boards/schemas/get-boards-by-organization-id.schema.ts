@@ -1,6 +1,7 @@
 import z from 'zod'
 
 export const getBoardsByOrganizationIdSchema = {
+	tags: ['boards'],
 	params: z.object({
 		organizationId: z.string().nonempty(),
 	}),

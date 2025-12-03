@@ -1,6 +1,7 @@
 import z from 'zod'
 
 export const createBoardSchema = {
+	tags: ['boards'],
 	body: z.object({
 		name: z.string().nonempty(),
 		highlightColor: z.string().nonempty(),
