@@ -1,6 +1,9 @@
 import fastifyCors from '@fastify/cors'
+import fastifySwagger from '@fastify/swagger'
+import ScalarApiReference from '@scalar/fastify-api-reference'
 import fastify from 'fastify'
 import {
+	jsonSchemaTransform,
 	serializerCompiler,
 	validatorCompiler,
 } from 'fastify-type-provider-zod'
@@ -14,6 +17,25 @@ app.setValidatorCompiler(validatorCompiler)
 app.setSerializerCompiler(serializerCompiler)
 
 app.setErrorHandler(errorHandler)
+
+app.register(fastifySwagger, {
+	openapi: {
+		openapi: '3.1.1',
+		info: {
+			title: 'Kanplan API',
+			description: 'Kanplan API',
+			version: '1.0.0',
+		},
+	},
+	transform: jsonSchemaTransform,
+})
+
+app.register(ScalarApiReference, {
+	routePrefix: '/docs',
+	configuration: {
+		theme: 'kepler',
+	},
+})
 
 app.register(fastifyCors, {
 	origin: [
@@ -38,6 +60,7 @@ app
 		host: '0.0.0.0',
 		port: env.PORT,
 	})
-	.then(() => {
-		console.log('HTTP Server Running!')
+	.then(address => {
+		console.log(`🔥 HTTP server running on ${address}`)
+		console.log(`📚 Docs available at ${address}/docs`)
 	})
