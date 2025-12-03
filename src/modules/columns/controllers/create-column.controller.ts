@@ -1,29 +1,17 @@
 import crypto from 'node:crypto'
 import type { FastifyReply, FastifyRequest } from 'fastify'
-import z from 'zod'
+import type z from 'zod'
 import { handleEither } from '@/shared/errors/either'
-import { validateWithSchema } from '@/shared/utils/validate-with-schema'
 import { makeCreateColumnUseCase } from '../factories/make-create-column-use-case'
+import type { createColumnSchema } from '../schemas/create-column.schema'
 
 export async function createColumnController(
-	request: FastifyRequest,
+	request: FastifyRequest<{
+		Body: z.infer<typeof createColumnSchema.body>
+	}>,
 	reply: FastifyReply
 ) {
-	const createColumnBodySchema = z.object({
-		title: z.string().nonempty('Título da coluna é obrigatório'),
-		position: z.number().int().positive('Posição da coluna é obrigatório'),
-		boardId: z.string().nonempty('Id do quadro é obrigatório'),
-	})
-
-	const validation = validateWithSchema(createColumnBodySchema, request.body)
-
-	if (validation.isLeft()) {
-		return reply
-			.status(validation.value.statusCode)
-			.send(validation.value.getErrors())
-	}
-
-	const { title, position, boardId } = validation.value
+	const { title, position, boardId } = request.body
 
 	const id = crypto.randomUUID()
 
