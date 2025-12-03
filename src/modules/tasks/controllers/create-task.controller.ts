@@ -1,28 +1,16 @@
 import type { FastifyReply, FastifyRequest } from 'fastify'
-import z from 'zod'
+import type z from 'zod'
 import { handleEither } from '@/shared/errors/either'
-import { validateWithSchema } from '@/shared/utils/validate-with-schema'
 import { makeCreateTaskUseCase } from '../factories/make-create-task-use-case'
+import type { createTaskSchema } from '../schemas/create-task.schema'
 
 export async function createTaskController(
-	request: FastifyRequest,
+	request: FastifyRequest<{
+		Body: z.infer<typeof createTaskSchema.body>
+	}>,
 	reply: FastifyReply
 ) {
-	const createTaskBodySchema = z.object({
-		description: z.string().nonempty('Descrição da tarefa é obrigatório'),
-		position: z.number().int().positive('Posição da tarefa é obrigatório'),
-		columnId: z.string().nonempty('Id da coluna é obrigatório'),
-	})
-
-	const validation = validateWithSchema(createTaskBodySchema, request.body)
-
-	if (validation.isLeft()) {
-		return reply
-			.status(validation.value.statusCode)
-			.send(validation.value.getErrors())
-	}
-
-	const { description, position, columnId } = validation.value
+	const { description, position, markingColor, columnId } = request.body
 
 	const id = crypto.randomUUID()
 
@@ -32,6 +20,7 @@ export async function createTaskController(
 		id,
 		description,
 		position,
+		markingColor,
 		columnId,
 	})
 

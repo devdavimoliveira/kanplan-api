@@ -1,26 +1,16 @@
 import type { FastifyReply, FastifyRequest } from 'fastify'
-import z from 'zod'
+import type z from 'zod'
 import { handleEither } from '@/shared/errors/either'
-import { validateWithSchema } from '@/shared/utils/validate-with-schema'
 import { makeRemoveTaskUseCase } from '../factories/make-remove-task-use-case'
+import type { removeTaskSchema } from '../schemas/remove-task.schema'
 
 export async function removeTaskController(
-	request: FastifyRequest,
+	request: FastifyRequest<{
+		Params: z.infer<typeof removeTaskSchema.params>
+	}>,
 	reply: FastifyReply
 ) {
-	const removeTaskParamsSchema = z.object({
-		taskId: z.string().nonempty('Id da tarefa é obrigatório'),
-	})
-
-	const validation = validateWithSchema(removeTaskParamsSchema, request.params)
-
-	if (validation.isLeft()) {
-		return reply
-			.status(validation.value.statusCode)
-			.send(validation.value.getErrors())
-	}
-
-	const { taskId } = validation.value
+	const { taskId } = request.params
 
 	const removeTaskUseCase = makeRemoveTaskUseCase()
 
