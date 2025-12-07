@@ -1,3 +1,4 @@
+import { APIError as BetterAuthApiError } from 'better-auth'
 import type { FastifyInstance } from 'fastify'
 import {
 	hasZodFastifySchemaValidationErrors,
@@ -35,6 +36,10 @@ export const errorHandler: FastifyErrorHandler = (error, request, reply) => {
 	}
 
 	if (error instanceof HttpException) {
+		return reply.status(error.statusCode).send(error)
+	}
+
+	if (error instanceof BetterAuthApiError) {
 		return reply.status(error.statusCode).send(error)
 	}
 
