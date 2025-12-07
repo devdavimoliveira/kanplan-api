@@ -1,9 +1,9 @@
 import crypto from 'node:crypto'
 import type { FastifyReply, FastifyRequest } from 'fastify'
 import type z from 'zod'
-import type { createBoardSchema } from '@/app/routes/boards/schemas'
 import { handleEither } from '@/shared/errors/either'
 import { makeCreateBoardUseCase } from '../factories/make-create-board-use-case'
+import type { createBoardSchema } from '../schemas/create-board.schema'
 
 export async function createBoardController(
 	request: FastifyRequest<{
