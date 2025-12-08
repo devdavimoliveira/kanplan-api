@@ -7,7 +7,6 @@ import { schema } from '@/infra/db/schema'
 import { env } from '@/infra/env'
 import { resend } from '../email/resend'
 import { InvitationEmail } from '../email/templates/invitation-email'
-import { ac, admin, member, owner } from './permissions'
 
 export const auth = betterAuth({
 	basePath: '/auth',
@@ -26,12 +25,6 @@ export const auth = betterAuth({
 	],
 	plugins: [
 		organization({
-			ac,
-			roles: {
-				owner,
-				admin,
-				member,
-			},
 			async sendInvitationEmail(data) {
 				const inviteLink = `${env.APP_URL}/invite/${data.id}?orgSlug=${data.organization.slug}`
 
