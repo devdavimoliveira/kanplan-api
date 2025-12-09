@@ -43,6 +43,8 @@ export const errorHandler: FastifyErrorHandler = (error, request, reply) => {
 		return reply.status(error.statusCode).send(error)
 	}
 
+	console.error(error)
+
 	return reply.status(500).send({
 		statusCode: 500,
 		error: 'Internal Server Error',
