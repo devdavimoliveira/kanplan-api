@@ -1,18 +1,40 @@
-import type { FastifyReply, FastifyRequest } from 'fastify'
-import { auth } from '@/infra/auth/auth'
+import { and, eq } from 'drizzle-orm'
+import fp from 'fastify-plugin'
+import { auth as betterAuth } from '@/infra/auth/auth'
+import { db } from '@/infra/db'
+import { members } from '@/infra/db/schema/members'
+import { ForbiddenException } from '@/shared/errors/forbidden-exception'
+import { UnauthorizedException } from '@/shared/errors/unauthorized-exception'
 import { toWebHeaders } from '@/shared/utils/to-web-headers'
 
-export async function authMiddleware(
-	request: FastifyRequest,
-	reply: FastifyReply
-) {
-	const headers = toWebHeaders(request)
+export const auth = fp(async app => {
+	app.addHook('preHandler', async request => {
+		const headers = toWebHeaders(request)
 
-	const session = await auth.api.getSession({ headers })
+		const session = await betterAuth.api.getSession({ headers })
 
-	if (!session) {
-		return reply.status(401).send({ message: 'Unauthorized' })
-	}
+		if (!session) {
+			throw new UnauthorizedException()
+		}
 
-	request.session = session
-}
+		request.session = session
+
+		request.getUserMembership = async (organizationId: string) => {
+			const [membership] = await db
+				.select()
+				.from(members)
+				.where(
+					and(
+						eq(members.userId, session.user.id),
+						eq(members.organizationId, organizationId)
+					)
+				)
+
+			if (!membership) {
+				throw new ForbiddenException(`You're not a member of this organization`)
+			}
+
+			return membership
+		}
+	})
+})
