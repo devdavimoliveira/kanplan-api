@@ -13,7 +13,10 @@ export const permissions: Record<Role, PermissionsByRole> = {
 		can('manage', 'all')
 	},
 	ADMIN: (_, { can }) => {
-		can('manage', 'all')
+		can('manage', 'Board')
+		can('manage', 'Task')
 	},
-	MEMBER: () => {},
+	MEMBER: (_, { can }) => {
+		can('support', 'Task')
+	},
 }
