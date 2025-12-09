@@ -9,14 +9,14 @@ type PermissionsByRole = (
 ) => void
 
 export const permissions: Record<Role, PermissionsByRole> = {
-	OWNER: (_, { can }) => {
+	owner: (_, { can }) => {
 		can('manage', 'all')
 	},
-	ADMIN: (_, { can }) => {
+	admin: (_, { can }) => {
 		can('manage', 'Board')
 		can('manage', 'Task')
 	},
-	MEMBER: (_, { can }) => {
+	member: (_, { can }) => {
 		can('support', 'Task')
 	},
 }
