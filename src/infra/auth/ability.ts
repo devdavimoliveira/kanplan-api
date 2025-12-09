@@ -4,37 +4,39 @@ import {
 	createMongoAbility,
 	type MongoAbility,
 } from '@casl/ability'
-import type { Member } from 'better-auth/plugins'
 import z from 'zod'
 import { ForbiddenException } from '@/shared/errors/forbidden-exception'
 import { permissions } from './permissions'
-import type { Role } from './role'
+import type { User } from './schemas/user'
 import { boardSubject } from './subjects/board-subject'
 import { organizationSubject } from './subjects/organization-subject'
 import { taskSubject } from './subjects/task-subject'
 
-const appAbilities = z.union([
+const appAbilitiesSchema = z.union([
 	organizationSubject,
 	boardSubject,
 	taskSubject,
 	z.tuple([z.literal('manage'), z.literal('all')]),
 ])
 
-type AppAbilities = z.infer<typeof appAbilities>
+type AppAbilities = z.infer<typeof appAbilitiesSchema>
 
 export type AppAbility = MongoAbility<AppAbilities>
 export const createAppAbility = createMongoAbility as CreateAbility<AppAbility>
 
-export function defineAbilityFor(member: Member) {
+export function defineAbilityFor(user: User) {
 	const builder = new AbilityBuilder(createAppAbility)
 
-	if (typeof permissions[member.role as Role] !== 'function') {
+	if (typeof permissions[user.role] !== 'function') {
 		throw new ForbiddenException()
 	}
 
-	permissions[member.role as Role](member, builder)
+	permissions[user.role](user, builder)
 
 	const ability = builder.build()
+
+	ability.can = ability.can.bind(ability)
+	ability.cannot = ability.cannot.bind(ability)
 
 	return ability
 }
