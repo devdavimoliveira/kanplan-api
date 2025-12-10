@@ -11,11 +11,15 @@ export async function getBoardsByOrganizationIdController(
 	reply: FastifyReply
 ) {
 	const { organizationId } = request.params
+	const user = request.session!.user
 
 	const getBoardsByOrganizationIdUseCase =
 		makeGetBoardsByOrganizationIdUseCase()
 
-	const result = await getBoardsByOrganizationIdUseCase.execute(organizationId)
+	const result = await getBoardsByOrganizationIdUseCase.execute(
+		organizationId,
+		user
+	)
 
 	handleEither(
 		result,
