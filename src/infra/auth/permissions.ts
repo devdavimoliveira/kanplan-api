@@ -1,4 +1,7 @@
 import type { AbilityBuilder } from '@casl/ability'
+import { and, eq } from 'drizzle-orm'
+import { db } from '../db'
+import { members } from '../db/schema/members'
 import { type AppAbility, defineAbilityFor } from './ability'
 import type { Role } from './role'
 import { type User, userSchema } from './schemas/user'
@@ -19,6 +22,30 @@ export const permissions: Record<Role, PermissionsByRole> = {
 	member: (_, { can }) => {
 		can('support', 'Task')
 	},
+}
+
+export async function getUserMembership({
+	userId,
+	organizationId,
+}: {
+	userId: string
+	organizationId: string
+}) {
+	const [membership] = await db
+		.select()
+		.from(members)
+		.where(
+			and(
+				eq(members.userId, userId),
+				eq(members.organizationId, organizationId)
+			)
+		)
+
+	if (!membership) {
+		return null
+	}
+
+	return membership
 }
 
 export function getUserPermissions({
