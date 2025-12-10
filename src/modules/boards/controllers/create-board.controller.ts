@@ -12,18 +12,22 @@ export async function createBoardController(
 	reply: FastifyReply
 ) {
 	const { name, highlightColor, organizationId, memberId } = request.body
+	const user = request.session!.user
 
 	const createBoardUseCase = makeCreateBoardUseCase()
 
 	const id = crypto.randomUUID()
 
-	const result = await createBoardUseCase.execute({
-		id,
-		name,
-		highlightColor,
-		organizationId,
-		memberId,
-	})
+	const result = await createBoardUseCase.execute(
+		{
+			id,
+			name,
+			highlightColor,
+			organizationId,
+			memberId,
+		},
+		user
+	)
 
 	handleEither(
 		result,

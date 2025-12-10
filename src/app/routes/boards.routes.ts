@@ -4,14 +4,18 @@ import { createBoardController } from '@/modules/boards/controllers/create-board
 import { getBoardWithDetailsByIdController } from '@/modules/boards/controllers/get-board-with-details-by-id.controller'
 import { createBoardSchema } from '@/modules/boards/schemas/create-board.schema'
 import { getBoardWithDetailsByIdSchema } from '@/modules/boards/schemas/get-board-with-details-by-id.schema'
+import { auth } from '../hooks/auth.middleware'
 
 export function boardsRoutes(app: FastifyInstance) {
-	app.withTypeProvider<ZodTypeProvider>().route({
-		method: ['POST'],
-		url: '/boards/create',
-		schema: createBoardSchema,
-		handler: createBoardController,
-	})
+	app
+		.withTypeProvider<ZodTypeProvider>()
+		.register(auth)
+		.route({
+			method: ['POST'],
+			url: '/boards/create',
+			schema: createBoardSchema,
+			handler: createBoardController,
+		})
 
 	app.withTypeProvider<ZodTypeProvider>().route({
 		method: ['GET'],
