@@ -1,10 +1,10 @@
 import { eq } from 'drizzle-orm'
 import { db } from '@/infra/db'
 import { organizations } from '@/infra/db/schema/organizations'
+import type { Board } from '@/modules/boards/entities/board.entity'
+import type { BoardsRepository } from '@/modules/boards/repositories/boards-repository'
 import { type Either, left, right } from '@/shared/errors/either'
 import { NotFoundException } from '@/shared/errors/not-found-exception'
-import type { Board } from '../entities/board.entity'
-import type { BoardsRepository } from '../repositories/boards-repository'
 
 export class GetBoardsByOrganizationIdUseCase {
 	constructor(private boardsRepository: BoardsRepository) {}
