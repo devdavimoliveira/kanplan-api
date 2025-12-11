@@ -118,7 +118,26 @@ export class DrizzleBoardsRepository implements BoardsRepository {
 				}
 			}
 
-			throw new InternalDatabaseErrorException()
+			return left(new InternalDatabaseErrorException())
+		}
+	}
+
+	async getBoardById(boardId: string): Promise<Either<HttpException, Board>> {
+		try {
+			const [result] = await db
+				.select()
+				.from(boards)
+				.where(eq(boards.id, boardId))
+
+			return right(result)
+		} catch (error) {
+			if (error instanceof DrizzleQueryError) {
+				if (error.cause instanceof DatabaseError) {
+					return left(new InternalDatabaseErrorException(error.cause.message))
+				}
+			}
+
+			return left(new InternalDatabaseErrorException())
 		}
 	}
 }

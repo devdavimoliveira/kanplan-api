@@ -12,4 +12,5 @@ export interface BoardsRepository {
 	getBoardWithDetailsById(
 		boardId: string
 	): Promise<Either<HttpException, GetBoardWithDetailsByIdDTO>>
+	getBoardById(boardId: string): Promise<Either<HttpException, Board>>
 }

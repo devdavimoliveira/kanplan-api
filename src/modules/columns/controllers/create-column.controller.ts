@@ -12,17 +12,21 @@ export async function createColumnController(
 	reply: FastifyReply
 ) {
 	const { title, position, boardId } = request.body
+	const user = request.session!.user
 
 	const id = crypto.randomUUID()
 
 	const createColumnUseCase = makeCreateColumnUseCase()
 
-	const result = await createColumnUseCase.execute({
-		id,
-		title,
-		position,
-		boardId,
-	})
+	const result = await createColumnUseCase.execute(
+		{
+			id,
+			title,
+			position,
+			boardId,
+		},
+		user
+	)
 
 	handleEither(
 		result,
