@@ -9,12 +9,14 @@ import { ForbiddenException } from '@/shared/errors/forbidden-exception'
 import { permissions } from './permissions'
 import type { User } from './schemas/user'
 import { boardSubject } from './subjects/board-subject'
+import { columnSubject } from './subjects/column-subject'
 import { organizationSubject } from './subjects/organization-subject'
 import { taskSubject } from './subjects/task-subject'
 
 const appAbilitiesSchema = z.union([
 	organizationSubject,
 	boardSubject,
+	columnSubject,
 	taskSubject,
 	z.tuple([z.literal('manage'), z.literal('all')]),
 ])
