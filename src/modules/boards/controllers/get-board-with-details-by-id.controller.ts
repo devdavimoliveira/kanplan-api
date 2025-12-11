@@ -11,8 +11,12 @@ export async function getBoardWithDetailsByIdController(
 	reply: FastifyReply
 ) {
 	const { boardId } = request.params
+	const user = request.session!.user
 
-	const result = await makeGetBoardWithDetailsByIdUseCase().execute(boardId)
+	const result = await makeGetBoardWithDetailsByIdUseCase().execute(
+		boardId,
+		user
+	)
 
 	handleEither(
 		result,

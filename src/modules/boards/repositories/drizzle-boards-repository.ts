@@ -77,6 +77,7 @@ export class DrizzleBoardsRepository implements BoardsRepository {
 						b.id,
 						b.name,
 						b.highlight_color as "highlightColor",
+						b.organization_id as "organizationId",
 						COALESCE(
 							json_agg(
 									json_build_object(

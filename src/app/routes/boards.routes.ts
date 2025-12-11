@@ -17,10 +17,13 @@ export function boardsRoutes(app: FastifyInstance) {
 			handler: createBoardController,
 		})
 
-	app.withTypeProvider<ZodTypeProvider>().route({
-		method: ['GET'],
-		url: '/boards/:boardId/details',
-		schema: getBoardWithDetailsByIdSchema,
-		handler: getBoardWithDetailsByIdController,
-	})
+	app
+		.withTypeProvider<ZodTypeProvider>()
+		.register(auth)
+		.route({
+			method: ['GET'],
+			url: '/boards/:boardId/details',
+			schema: getBoardWithDetailsByIdSchema,
+			handler: getBoardWithDetailsByIdController,
+		})
 }
