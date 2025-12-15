@@ -11,10 +11,11 @@ export async function getColumnsByBoardIdController(
 	reply: FastifyReply
 ) {
 	const { boardId } = request.params
+	const user = request.session!.user
 
 	const getBoardByIdUseCase = makeGetColumnsByBoardIdUseCase()
 
-	const result = await getBoardByIdUseCase.execute(boardId)
+	const result = await getBoardByIdUseCase.execute(boardId, user)
 
 	handleEither(
 		result,

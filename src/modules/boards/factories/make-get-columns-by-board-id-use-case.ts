@@ -1,4 +1,4 @@
-import { DrizzleColumnsRepository } from '../repositories/drizzle-columns-repository'
+import { DrizzleColumnsRepository } from '@/modules/columns/repositories/drizzle-columns-repository'
 import { GetColumnsByBoardIdUseCase } from '../use-cases/get-columns-by-board-id'
 
 export function makeGetColumnsByBoardIdUseCase() {
