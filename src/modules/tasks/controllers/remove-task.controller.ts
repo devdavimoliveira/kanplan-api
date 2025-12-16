@@ -11,10 +11,11 @@ export async function removeTaskController(
 	reply: FastifyReply
 ) {
 	const { taskId } = request.params
+	const user = request.session!.user
 
 	const removeTaskUseCase = makeRemoveTaskUseCase()
 
-	const result = await removeTaskUseCase.execute({ taskId })
+	const result = await removeTaskUseCase.execute({ taskId }, user)
 
 	handleEither(
 		result,
