@@ -11,18 +11,22 @@ export async function createTaskController(
 	reply: FastifyReply
 ) {
 	const { description, position, markingColor, columnId } = request.body
+	const user = request.session!.user
 
 	const id = crypto.randomUUID()
 
 	const createTaskUseCase = makeCreateTaskUseCase()
 
-	const result = await createTaskUseCase.execute({
-		id,
-		description,
-		position,
-		markingColor,
-		columnId,
-	})
+	const result = await createTaskUseCase.execute(
+		{
+			id,
+			description,
+			position,
+			markingColor,
+			columnId,
+		},
+		user
+	)
 
 	handleEither(
 		result,

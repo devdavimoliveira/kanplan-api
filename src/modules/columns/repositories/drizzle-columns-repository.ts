@@ -39,6 +39,21 @@ export class DrizzleColumnsRepository implements ColumnsRepository {
 		}
 	}
 
+	async getColumnById(
+		columnId: string
+	): Promise<Either<HttpException, Column>> {
+		try {
+			const [result] = await db
+				.select()
+				.from(columns)
+				.where(eq(columns.id, columnId))
+
+			return right(result)
+		} catch {
+			return left(new InternalDatabaseErrorException())
+		}
+	}
+
 	async getColumnsByBoardId(
 		boardId: string
 	): Promise<Either<HttpException, Column[]>> {

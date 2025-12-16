@@ -5,5 +5,6 @@ import type { Column } from '../entities/column.entity'
 
 export interface ColumnsRepository {
 	create(data: CreateColumnDTO): Promise<Either<HttpException, Column>>
+	getColumnById(columnId: string): Promise<Either<HttpException, Column>>
 	getColumnsByBoardId(boardId: string): Promise<Either<HttpException, Column[]>>
 }

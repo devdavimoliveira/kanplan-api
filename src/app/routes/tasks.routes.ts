@@ -8,14 +8,18 @@ import { createTaskSchema } from '@/modules/tasks/schemas/create-task.schema'
 import { moveTaskSchema } from '@/modules/tasks/schemas/move-task.schema'
 import { removeTaskSchema } from '@/modules/tasks/schemas/remove-task.schema'
 import { updateTaskSchema } from '@/modules/tasks/schemas/update-task.schema'
+import { auth } from '../hooks/auth.middleware'
 
 export function tasksRoutes(app: FastifyInstance) {
-	app.withTypeProvider<ZodTypeProvider>().route({
-		method: ['POST'],
-		url: '/tasks/create',
-		schema: createTaskSchema,
-		handler: createTaskController,
-	})
+	app
+		.withTypeProvider<ZodTypeProvider>()
+		.register(auth)
+		.route({
+			method: ['POST'],
+			url: '/tasks/create',
+			schema: createTaskSchema,
+			handler: createTaskController,
+		})
 
 	app.withTypeProvider<ZodTypeProvider>().route({
 		method: ['PATCH'],
