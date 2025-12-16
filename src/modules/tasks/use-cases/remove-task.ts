@@ -22,7 +22,7 @@ export class RemoveTaskUseCase {
 	): Promise<Either<HttpException, null>> {
 		const { taskId } = data
 
-		const removedTaskResult = await this.tasksRepository.getTaskById({ taskId })
+		const removedTaskResult = await this.tasksRepository.getTaskById(taskId)
 
 		if (removedTaskResult.isLeft()) {
 			return left(removedTaskResult.value)

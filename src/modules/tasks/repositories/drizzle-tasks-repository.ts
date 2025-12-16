@@ -7,7 +7,6 @@ import { type Either, left, right } from '@/shared/errors/either'
 import type { HttpException } from '@/shared/errors/http-exception'
 import { InternalDatabaseErrorException } from '@/shared/errors/internal-database-error-exception'
 import type { CreateTaskDTO } from '../dto/create-task.dto'
-import type { GetTaskByIdDTO } from '../dto/get-task-by-id.dto'
 import type { MoveTaskDTO } from '../dto/move-task.dto'
 import type { RemoveTaskDTO } from '../dto/remove-task.dto'
 import type { UpdateTaskDTO } from '../dto/update-task.dto'
@@ -36,9 +35,9 @@ export class DrizzleTasksRepository implements TasksRepository {
 		}
 	}
 
-	async getTaskById({
-		taskId,
-	}: GetTaskByIdDTO): Promise<Either<HttpException, Task | null>> {
+	async getTaskById(
+		taskId: string
+	): Promise<Either<HttpException, Task | null>> {
 		try {
 			const [result] = await db.select().from(tasks).where(eq(tasks.id, taskId))
 
