@@ -21,12 +21,15 @@ export function tasksRoutes(app: FastifyInstance) {
 			handler: createTaskController,
 		})
 
-	app.withTypeProvider<ZodTypeProvider>().route({
-		method: ['PATCH'],
-		url: '/tasks/move',
-		schema: moveTaskSchema,
-		handler: moveTaskController,
-	})
+	app
+		.withTypeProvider<ZodTypeProvider>()
+		.register(auth)
+		.route({
+			method: ['PATCH'],
+			url: '/tasks/move',
+			schema: moveTaskSchema,
+			handler: moveTaskController,
+		})
 
 	app
 		.withTypeProvider<ZodTypeProvider>()
