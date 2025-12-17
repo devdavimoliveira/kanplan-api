@@ -12,15 +12,20 @@ export async function updateTaskController(
 	reply: FastifyReply
 ) {
 	const { taskId } = request.params
+	const user = request.session!.user
 
 	const { description, position, markingColor, columnId } = request.body
 
-	const result = await makeUpdateTaskUseCase().execute(taskId, {
-		description,
-		position,
-		markingColor,
-		columnId,
-	})
+	const result = await makeUpdateTaskUseCase().execute(
+		taskId,
+		{
+			description,
+			position,
+			markingColor,
+			columnId,
+		},
+		user
+	)
 
 	handleEither(
 		result,
