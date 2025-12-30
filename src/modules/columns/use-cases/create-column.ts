@@ -24,10 +24,14 @@ export class CreateColumnUseCase {
 		const boardResult = await this.boardsRepository.getBoardById(boardId)
 
 		if (boardResult.isLeft()) {
-			return left(new NotFoundException('Board not found'))
+			return left(boardResult.value)
 		}
 
 		const board = boardResult.value
+
+		if (!board) {
+			return left(new NotFoundException('Quadro não encontrado'))
+		}
 
 		const membership = await getUserMembership({
 			userId: user.id,

@@ -54,6 +54,10 @@ export class UpdateTaskUseCase {
 
 		const board = boardResult.value
 
+		if (!board) {
+			return left(new NotFoundException('Quadro não encontrado'))
+		}
+
 		const membership = await getUserMembership({
 			userId: user.id,
 			organizationId: board.organizationId,

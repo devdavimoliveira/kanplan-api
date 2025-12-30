@@ -5,6 +5,7 @@ import type { ColumnsRepository } from '@/modules/columns/repositories/columns-r
 import { type Either, left, right } from '@/shared/errors/either'
 import { ForbiddenException } from '@/shared/errors/forbidden-exception'
 import type { HttpException } from '@/shared/errors/http-exception'
+import { NotFoundException } from '@/shared/errors/not-found-exception'
 import type { CreateTaskDTO } from '../dto/create-task.dto'
 import type { Task } from '../entities/task.entity'
 import type { TasksRepository } from '../repositories/tasks-repository'
@@ -37,6 +38,10 @@ export class CreateTaskUseCase {
 		}
 
 		const board = boardExists.value
+
+		if (!board) {
+			return left(new NotFoundException('Quadro não encontrado'))
+		}
 
 		const membership = await getUserMembership({
 			userId: user.id,

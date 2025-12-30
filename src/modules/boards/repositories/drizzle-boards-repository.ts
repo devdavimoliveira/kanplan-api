@@ -70,7 +70,7 @@ export class DrizzleBoardsRepository implements BoardsRepository {
 
 	async getBoardWithDetailsById(
 		boardId: string
-	): Promise<Either<HttpException, GetBoardWithDetailsByIdDTO>> {
+	): Promise<Either<HttpException, GetBoardWithDetailsByIdDTO | null>> {
 		try {
 			const result = await db.execute<GetBoardWithDetailsByIdDTO>(sql`
 						SELECT 
@@ -110,7 +110,7 @@ export class DrizzleBoardsRepository implements BoardsRepository {
 
 			const [board] = result.rows
 
-			return right(board)
+			return right(board ?? null)
 		} catch (error) {
 			if (error instanceof DrizzleQueryError) {
 				if (error.cause instanceof DatabaseError) {
@@ -122,14 +122,16 @@ export class DrizzleBoardsRepository implements BoardsRepository {
 		}
 	}
 
-	async getBoardById(boardId: string): Promise<Either<HttpException, Board>> {
+	async getBoardById(
+		boardId: string
+	): Promise<Either<HttpException, Board | null>> {
 		try {
 			const [result] = await db
 				.select()
 				.from(boards)
 				.where(eq(boards.id, boardId))
 
-			return right(result)
+			return right(result ?? null)
 		} catch (error) {
 			if (error instanceof DrizzleQueryError) {
 				if (error.cause instanceof DatabaseError) {
