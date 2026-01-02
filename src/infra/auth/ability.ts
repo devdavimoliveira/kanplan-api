@@ -10,6 +10,7 @@ import { permissions } from './permissions'
 import type { User } from './schemas/user'
 import { boardSubject } from './subjects/board-subject'
 import { columnSubject } from './subjects/column-subject'
+import { invitationSubject } from './subjects/invitation-subject'
 import { organizationSubject } from './subjects/organization-subject'
 import { taskSubject } from './subjects/task-subject'
 
@@ -18,6 +19,7 @@ const appAbilitiesSchema = z.union([
 	boardSubject,
 	columnSubject,
 	taskSubject,
+	invitationSubject,
 	z.tuple([z.literal('manage'), z.literal('all')]),
 ])
 
