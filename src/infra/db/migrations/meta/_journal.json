@@ -78,6 +78,13 @@
       "when": 1761944574022,
       "tag": "0010_add_marking_color_field_to_tasks_table",
       "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1767735187751,
+      "tag": "0011_add_createdBy_and_assignedBy_fields_to_tasks_table",
+      "breakpoints": true
     }
   ]
 }
