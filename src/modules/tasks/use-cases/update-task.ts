@@ -22,7 +22,7 @@ export class UpdateTaskUseCase {
 		data: UpdateTaskDTO,
 		user: User
 	): Promise<Either<HttpException, Task>> {
-		const { description, position, markingColor, columnId } = data
+		const { description, position, markingColor, columnId, assignedBy } = data
 
 		const removedTaskResult = await this.tasksRepository.getTaskById(taskId)
 
@@ -85,6 +85,7 @@ export class UpdateTaskUseCase {
 			position,
 			markingColor,
 			columnId,
+			assignedBy,
 		})
 
 		if (result.isLeft()) {

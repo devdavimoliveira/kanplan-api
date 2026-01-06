@@ -7,5 +7,6 @@ export const createTaskSchema = {
 		position: z.number().int().positive(),
 		markingColor: z.string().optional(),
 		columnId: z.string().nonempty(),
+		createdBy: z.string().nonempty(),
 	}),
 }

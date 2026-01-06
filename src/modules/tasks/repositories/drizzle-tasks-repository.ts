@@ -89,7 +89,7 @@ export class DrizzleTasksRepository implements TasksRepository {
 		taskId: string,
 		data: UpdateTaskDTO
 	): Promise<Either<HttpException, Task | null>> {
-		const { description, position, markingColor, columnId } = data
+		const { description, position, markingColor, columnId, assignedBy } = data
 
 		try {
 			const [result] = await db
@@ -99,6 +99,7 @@ export class DrizzleTasksRepository implements TasksRepository {
 					position: position?.toString(),
 					markingColor,
 					columnId,
+					assignedBy,
 				})
 				.where(eq(tasks.id, taskId))
 				.returning()

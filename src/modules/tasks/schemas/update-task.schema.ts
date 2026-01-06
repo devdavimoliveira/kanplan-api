@@ -10,5 +10,6 @@ export const updateTaskSchema = {
 		position: z.number().int().positive().optional(),
 		markingColor: z.string().optional(),
 		columnId: z.string().optional(),
+		assignedBy: z.string().optional(),
 	}),
 }

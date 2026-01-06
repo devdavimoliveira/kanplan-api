@@ -4,5 +4,5 @@ export interface CreateTaskDTO {
 	position: number
 	markingColor?: string | null
 	columnId: string
-	createdAt?: Date | null
+	createdBy: string
 }

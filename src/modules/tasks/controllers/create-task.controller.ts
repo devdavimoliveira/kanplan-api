@@ -10,7 +10,8 @@ export async function createTaskController(
 	}>,
 	reply: FastifyReply
 ) {
-	const { description, position, markingColor, columnId } = request.body
+	const { description, position, markingColor, columnId, createdBy } =
+		request.body
 	const user = request.session!.user
 
 	const id = crypto.randomUUID()
@@ -24,6 +25,7 @@ export async function createTaskController(
 			position,
 			markingColor,
 			columnId,
+			createdBy,
 		},
 		user
 	)

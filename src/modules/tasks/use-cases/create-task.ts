@@ -21,7 +21,8 @@ export class CreateTaskUseCase {
 		data: CreateTaskDTO,
 		user: User
 	): Promise<Either<HttpException, Task>> {
-		const { id, description, position, markingColor, columnId } = data
+		const { id, description, position, markingColor, columnId, createdBy } =
+			data
 
 		const columnExists = await this.columnsRepository.getColumnById(columnId)
 
@@ -71,6 +72,7 @@ export class CreateTaskUseCase {
 			position,
 			markingColor,
 			columnId,
+			createdBy,
 		})
 
 		if (result.isLeft()) {
