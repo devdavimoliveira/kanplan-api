@@ -22,7 +22,7 @@ export const permissions: Record<Role, PermissionsByRole> = {
 		can('manage', 'Invitation')
 	},
 	member: (_, { can }) => {
-		can('support', 'Task')
+		can('assign', 'Task')
 	},
 }
 

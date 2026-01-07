@@ -5,7 +5,7 @@ export const taskSubject = z.tuple([
 		z.literal('create'),
 		z.literal('update'),
 		z.literal('delete'),
-		z.literal('support'),
+		z.literal('assign'),
 		z.literal('manage'),
 	]),
 	z.literal('Task'),
