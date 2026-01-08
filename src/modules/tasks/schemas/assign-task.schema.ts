@@ -6,6 +6,6 @@ export const assignTaskSchema = {
 		taskId: z.string(),
 	}),
 	body: z.object({
-		assignedBy: z.string(),
+		assignedBy: z.string().nullable(),
 	}),
 }

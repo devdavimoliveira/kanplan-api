@@ -18,7 +18,7 @@ export class AssignTaskUseCase {
 
 	async execute(
 		taskId: string,
-		assignedBy: string,
+		assignedBy: string | null,
 		user: User
 	): Promise<Either<HttpException, Task>> {
 		const taskResult = await this.tasksRepository.getTaskById(taskId)
