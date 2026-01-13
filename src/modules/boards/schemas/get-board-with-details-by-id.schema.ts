@@ -21,6 +21,15 @@ export const getBoardWithDetailsByIdSchema = {
 							description: z.string(),
 							position: z.number(),
 							markingColor: z.string().nullable(),
+							createdBy: z.string(),
+							assignedBy: z.string().nullable(),
+							assignedUser: z
+								.object({
+									id: z.string(),
+									name: z.string(),
+									image: z.string().nullable(),
+								})
+								.nullable(),
 						})
 					),
 				})
