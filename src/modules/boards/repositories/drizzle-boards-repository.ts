@@ -101,14 +101,19 @@ export class DrizzleBoardsRepository implements BoardsRepository {
 													'markingColor', t.marking_color,
 													'createdBy', t.created_by,
 													'assignedBy', t.assigned_by,
-													'assignedUser', CASE WHEN u.id IS NOT NULL 
-														THEN json_build_object('id', u.id, 'name', u.name, 'image', u.image)
+													'assignedUser', CASE WHEN ua.id IS NOT NULL 
+														THEN json_build_object('id', ua.id, 'name', ua.name, 'image', ua.image)
+													END,
+													'createdUser', CASE WHEN uc.id IS NOT NULL 
+														THEN json_build_object('id', uc.id, 'name', uc.name, 'image', uc.image)
 													END
 											) ORDER BY t.position ASC
 									) AS tasks
 							FROM tasks t
-							LEFT JOIN users u
-								on t.assigned_by = u.id
+							LEFT JOIN users ua
+                ON t.assigned_by = ua.id
+							LEFT JOIN users uc
+                ON t.created_by = uc.id
 							WHERE t.column_id = c.id
 						) t ON true
 						WHERE b.id = ${boardId}
