@@ -104,9 +104,7 @@ export class DrizzleBoardsRepository implements BoardsRepository {
 													'assignedUser', CASE WHEN ua.id IS NOT NULL 
 														THEN json_build_object('id', ua.id, 'name', ua.name, 'image', ua.image)
 													END,
-													'createdUser', CASE WHEN uc.id IS NOT NULL 
-														THEN json_build_object('id', uc.id, 'name', uc.name, 'image', uc.image)
-													END
+													'createdUser', json_build_object('id', uc.id, 'name', uc.name, 'image', uc.image)
 											) ORDER BY t.position ASC
 									) AS tasks
 							FROM tasks t

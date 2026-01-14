@@ -8,5 +8,5 @@ export type Task = {
 	createdBy: string
 	assignedBy: string | null
 	assignedUser: { id: string; name: string; image: string | null } | null
-	createdUser: { id: string; name: string; image: string | null } | null
+	createdUser: { id: string; name: string; image: string | null }
 }

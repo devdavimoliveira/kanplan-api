@@ -30,13 +30,11 @@ export const getBoardWithDetailsByIdSchema = {
 									image: z.string().nullable(),
 								})
 								.nullable(),
-							createdUser: z
-								.object({
-									id: z.string(),
-									name: z.string(),
-									image: z.string().nullable(),
-								})
-								.nullable(),
+							createdUser: z.object({
+								id: z.string(),
+								name: z.string(),
+								image: z.string().nullable(),
+							}),
 						})
 					),
 				})
