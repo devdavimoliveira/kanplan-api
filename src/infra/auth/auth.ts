@@ -24,6 +24,13 @@ export const auth = betterAuth({
 		'http://localhost:4173',
 		'https://kanplan-app.vercel.app',
 	],
+	advanced: {
+		defaultCookieAttributes: {
+			secure: true,
+			sameSite: 'none',
+			partitioned: true,
+		},
+	},
 	plugins: [
 		organization({
 			async sendInvitationEmail(data) {
