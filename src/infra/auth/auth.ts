@@ -22,6 +22,7 @@ export const auth = betterAuth({
 		'http://localhost:3000',
 		'http://localhost:5173',
 		'http://localhost:4173',
+		'https://kanplan-app.vercel.app',
 	],
 	plugins: [
 		organization({
