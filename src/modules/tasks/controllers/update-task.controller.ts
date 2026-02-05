@@ -14,7 +14,8 @@ export async function updateTaskController(
 	const { taskId } = request.params
 	const user = request.session!.user
 
-	const { description, position, markingColor, columnId } = request.body
+	const { description, position, markingColor, columnId, assignedBy } =
+		request.body
 
 	const result = await makeUpdateTaskUseCase().execute(
 		taskId,
@@ -23,6 +24,7 @@ export async function updateTaskController(
 			position,
 			markingColor,
 			columnId,
+			assignedBy,
 		},
 		user
 	)
