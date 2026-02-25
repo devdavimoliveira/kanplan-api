@@ -4,8 +4,8 @@ export const moveTaskSchema = {
 	tags: ['tasks'],
 	body: z.object({
 		taskId: z.string().nonempty(),
-		newColumnId: z.string().nonempty(),
-		beforeTaskId: z.string().nullable().default(null),
-		afterTaskId: z.string().nullable().default(null),
+		targetColumnId: z.string().nonempty(),
+		aboveTaskId: z.string().nullable().default(null),
+		belowTaskId: z.string().nullable().default(null),
 	}),
 }

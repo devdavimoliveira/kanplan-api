@@ -54,11 +54,11 @@ export class DrizzleTasksRepository implements TasksRepository {
 	}
 
 	async moveTask(data: MoveTaskDTO): Promise<Either<HttpException, null>> {
-		const { taskId, newColumnId, beforeTaskId, afterTaskId } = data
+		const { taskId, targetColumnId, aboveTaskId, belowTaskId } = data
 
 		try {
 			await db.execute(sql`
-				SELECT move_task(${taskId}, ${newColumnId}, ${beforeTaskId}, ${afterTaskId});	
+				SELECT move_task(${taskId}, ${targetColumnId}, ${aboveTaskId}, ${belowTaskId});	
 			`)
 
 			return right(null)

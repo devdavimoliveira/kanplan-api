@@ -10,15 +10,15 @@ export async function moveTaskController(
 	}>,
 	reply: FastifyReply
 ) {
-	const { taskId, newColumnId, beforeTaskId, afterTaskId } = request.body
+	const { taskId, targetColumnId, aboveTaskId, belowTaskId } = request.body
 	const user = request.session!.user
 
 	const result = await makeMoveTaskUseCase().execute(
 		{
 			taskId,
-			newColumnId,
-			beforeTaskId,
-			afterTaskId,
+			targetColumnId,
+			aboveTaskId,
+			belowTaskId,
 		},
 		user
 	)

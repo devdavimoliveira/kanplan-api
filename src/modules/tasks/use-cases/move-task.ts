@@ -20,7 +20,7 @@ export class MoveTaskUseCase {
 		data: MoveTaskDTO,
 		user: User
 	): Promise<Either<HttpException, null>> {
-		const { taskId, newColumnId, beforeTaskId, afterTaskId } = data
+		const { taskId, targetColumnId, aboveTaskId, belowTaskId } = data
 
 		const movedTaskResult = await this.tasksRepository.getTaskById(taskId)
 
@@ -80,9 +80,9 @@ export class MoveTaskUseCase {
 
 		const result = await this.tasksRepository.moveTask({
 			taskId,
-			newColumnId,
-			beforeTaskId,
-			afterTaskId,
+			targetColumnId,
+			aboveTaskId,
+			belowTaskId,
 		})
 
 		if (result.isLeft()) {

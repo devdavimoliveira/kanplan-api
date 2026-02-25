@@ -1,6 +1,6 @@
 export interface MoveTaskDTO {
 	taskId: string
-	newColumnId: string
-	beforeTaskId: string | null
-	afterTaskId: string | null
+	targetColumnId: string
+	aboveTaskId: string | null
+	belowTaskId: string | null
 }
