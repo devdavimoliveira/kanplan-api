@@ -1,13 +1,10 @@
 {
 	"$schema": "https://biomejs.dev/schemas/2.1.2/schema.json",
 	"vcs": {
-		"enabled": false,
-		"clientKind": "git",
-		"useIgnoreFile": false
+		"enabled": false
 	},
 	"files": {
-		"ignoreUnknown": false,
-		"includes": ["src/**/*.ts"]
+		"includes": ["src/**", "!src/infra/db/migrations/**"]
 	},
 	"formatter": {
 		"enabled": true,
@@ -17,6 +14,9 @@
 	},
 	"linter": {
 		"enabled": true,
+		"domains": {
+			"react": "recommended"
+		},
 		"rules": {
 			"recommended": true,
 			"style": {
