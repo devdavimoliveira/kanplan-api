@@ -7,6 +7,9 @@ export type Task = {
 	createdAt: Date | null
 	createdBy: string
 	assignedBy: string | null
+}
+
+export type TaskWithUserRelations = Task & {
 	assignedUser: { id: string; name: string; image: string | null } | null
 	createdUser: { id: string; name: string; image: string | null }
 }
