@@ -85,6 +85,13 @@
       "when": 1767735187751,
       "tag": "0011_add_createdBy_and_assignedBy_fields_to_tasks_table",
       "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "7",
+      "when": 1772043788392,
+      "tag": "0012_replace_names_of_function_parameters_move_task",
+      "breakpoints": true
     }
   ]
 }
